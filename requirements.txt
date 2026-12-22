@@ -1,0 +1,13 @@
+# Dépendances directes de VoltSense Analytics (Python 3.12)
+fastapi>=0.168,<1.0
+uvicorn>=0.58,<1.0
+SQLAlchemy>=2.1,<3.0
+pg8000>=1.31,<2.0
+pydantic>=2.14,<3.0
+pydantic-settings>=2.16,<3.0
+python-dotenv>=1.2,<2.0
+requests>=2.34,<3.0
+paho-mqtt>=2.1,<3.0
+numpy>=2.0,<3.0
+pandas>=3.0,<4.0
+scikit-learn>=1.10,<2.0
