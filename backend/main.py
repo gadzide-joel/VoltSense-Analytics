@@ -11,7 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from . import models, schemas
 from .database import engine
-from .routers import analytics, devices, telemetry
+from .routers import analytics, devices, optimization, telemetry
 
 logger = logging.getLogger(__name__)
 
@@ -27,6 +27,10 @@ OPENAPI_TAGS = [
     {
         "name": "analytics",
         "description": "Détection statistique d'anomalies (z-score et IQR) côté PostgreSQL.",
+    },
+    {
+        "name": "optimization",
+        "description": "Dispatch MILP du mini-réseau hybride (générateur, batterie, solaire).",
     },
     {
         "name": "system",
@@ -55,6 +59,7 @@ app = FastAPI(
         "- Horodatages normalisés en UTC (`TIMESTAMPTZ`).\n"
         "- Agrégations temporelles `1m`, `15m`, `1h` via PostgreSQL `date_bin`.\n"
         "- Détection statistique d'anomalies via `z-score` ou `IQR`.\n"
+        "- Dispatch MILP du mini-réseau hybride via `/api/v1/optimization/dispatch`.\n"
         "- Endpoints historiques `/api/v1/telemetry` maintenus pour rétrocompatibilité."
     ),
     version="2.0.0",
@@ -101,6 +106,7 @@ async def sqlalchemy_exception_handler(_: Request, exc: SQLAlchemyError) -> JSON
 app.include_router(devices.router)
 app.include_router(telemetry.router)
 app.include_router(analytics.router)
+app.include_router(optimization.router)
 
 
 @app.get("/", tags=["system"], summary="Message d'accueil")
