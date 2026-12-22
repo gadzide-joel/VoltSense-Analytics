@@ -1,18 +1,22 @@
 """
 Configuration centralisée via Pydantic Settings v2.
-Charge automatiquement depuis .env (non committé) avec fallback sur .env.example.
+Charge automatiquement depuis le fichier .env à la racine du dépôt (non committé),
+avec repli sur les valeurs par défaut définies dans Settings.
 """
 from pathlib import Path
-from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import Field, PostgresDsn
 from typing import Optional
+from pydantic import Field, PostgresDsn, field_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BASE_DIR = Path(__file__).resolve().parent
+ENV_FILE = BASE_DIR / ".env"
 
 
 class Settings(BaseSettings):
     """Configuration de l'application VoltSense Analytics."""
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=ENV_FILE,
         env_file_encoding="utf-8",
         case_sensitive=False,
         extra="ignore",
@@ -31,6 +35,14 @@ class Settings(BaseSettings):
     mqtt_username: Optional[str] = Field(default=None, validation_alias="MQTT_USERNAME")
     mqtt_password: Optional[str] = Field(default=None, validation_alias="MQTT_PASSWORD")
     mqtt_tls_enabled: bool = Field(default=False, validation_alias="MQTT_TLS_ENABLED")
+
+    @field_validator("mqtt_username", "mqtt_password", mode="before")
+    @classmethod
+    def normalize_empty_mqtt_credentials(cls, value: Optional[str]) -> Optional[str]:
+        """Convertit les chaînes vides issues de .env en None."""
+        if isinstance(value, str) and value.strip() == "":
+            return None
+        return value
 
     @property
     def mqtt_broker_url(self) -> str:
