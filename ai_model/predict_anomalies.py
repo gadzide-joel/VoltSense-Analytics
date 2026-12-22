@@ -4,8 +4,13 @@ from sklearn.ensemble import IsolationForest
 from sklearn.linear_model import LinearRegression
 import numpy as np
 
-DB_URL = "postgresql+pg8000://postgres:joegad0101@localhost:5432/voltsense_db"
-engine = create_engine(DB_URL)
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from config import get_database_url
+
+engine = create_engine(get_database_url())
 
 def run_advanced_analytics():
     query = "SELECT timestamp, voltage, current, power, temperature FROM telemetries ORDER BY timestamp ASC;"

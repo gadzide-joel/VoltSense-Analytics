@@ -2,10 +2,9 @@ from sqlalchemy import create_engine
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 
-# Connexion avec ton mot de passe personnel et le pilote pg8000
-SQLALCHEMY_DATABASE_URL = "postgresql+pg8000://postgres:joegad0101@localhost:5432/voltsense_db"
+from config import get_database_url
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+engine = create_engine(get_database_url())
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 Base = declarative_base()
