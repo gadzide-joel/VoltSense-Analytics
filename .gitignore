@@ -7,3 +7,5 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+dashboard_*_backup.html
+dashboard_nemotron*.html
