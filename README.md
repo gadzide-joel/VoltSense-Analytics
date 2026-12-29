@@ -36,7 +36,7 @@ VoltSense-Analytics/
 ├── requirements.txt
 ├── .env.example
 ├── simulateur.py                # Ancien simulateur HTTP
-├── dashboard_deepseek.html      # Tableau de bord autonome
+├── dashboard_deepseek_pages.html      # Tableau de bord autonome
 ├── dashboard.html               # Ancienne interface
 ├── DEFENSE_NOTES.md
 └── README.md
