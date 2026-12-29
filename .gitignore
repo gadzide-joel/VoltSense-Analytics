@@ -9,3 +9,8 @@ htmlcov/
 .ruff_cache/
 dashboard_*_backup.html
 dashboard_nemotron*.html
+
+# Local-only dashboard & README drafts
+dashboard.html
+dashboard_deepseek.html
+README_PAGES.md
